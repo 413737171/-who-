@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>猜猜我是誰 - 淡雅中國風</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <h1>猜猜我是誰</h1>
+        <button id="restart-button" class="restart-btn">重新一次</button>
+    </header>
+    <main class="container">
+        <section id="bubble-area" class="left-panel">
+            <!-- 泡泡會動態生成在這裡 -->
+        </section>
+
+        <aside class="right-panel">
+            <h2>✨ 神秘線索榜單 ✨</h2>
+            <ol id="clue-list" class="clue-list">
+                <li class="placeholder">點擊泡泡開始解鎖線索吧！</li>
+            </ol>
+        </aside>
+    </main>
+
+    <div id="motivational-message" class="message-box"></div>
+
+    <script src="sketch.js"></script>
+</body>
+</html>

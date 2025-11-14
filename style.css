@@ -1,0 +1,216 @@
+/* --- 1. 基本設定與背景 --- */
+body {
+    font-family: "KaiTi", "STKaiti", serif; /* 設置為楷體或宋體類字體，增加中國風 */
+    background-color: #f7f7f0; /* 米白色底，淡雅 */
+    color: #333;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.header {
+    text-align: center;
+    padding: 20px 0;
+    background-color: #e8e8e3; /* 淺灰綠/米白，作為淡雅的頂部背景 */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    border-bottom: 3px solid #b3a49e; /* 淺土色線條，中國風點綴 */
+    position: relative;
+}
+
+.header h1 {
+    font-family: "LiSu", "STSong", serif; /* 隸書或宋體，更顯典雅 */
+    font-size: 2.5em;
+    color: #5d4a3d; /* 墨黑/深棕色 */
+    letter-spacing: 5px; /* 字體間距 */
+}
+
+.restart-btn {
+    background: linear-gradient(135deg, #a37f74, #b3a49e);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-size: 1.1em;
+    font-family: "KaiTi", "STKaiti", serif;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    position: absolute;
+    top: 50%;
+    right: 30px;
+    transform: translateY(-50%);
+}
+
+.restart-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    background: linear-gradient(135deg, #8b6a5f, #9d8d7f);
+}
+
+.restart-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* --- 2. 佈局 --- */
+.container {
+    display: flex;
+    max-width: 1200px;
+    margin: 40px auto;
+    width: 90%;
+    flex-grow: 1;
+    gap: 30px;
+}
+
+.left-panel {
+    flex: 3;
+    min-height: 600px;
+    padding: 20px;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><defs><pattern id="p" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M50 0C25 0 0 25 0 50s25 50 50 50 50-25 50-50S75 0 50 0zM50 10a40 40 0 1 0 0 80 40 40 0 0 0 0-80z" fill="none" stroke="%23ccc" stroke-opacity=".2" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23p)"/></svg>') repeat;
+    border: 1px solid #d4d4c8;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 20px;
+    align-items: center;
+    justify-items: center;
+}
+
+.right-panel {
+    flex: 1;
+    padding: 20px;
+    background-color: #e8e8e3;
+    border: 5px double #b3a49e; /* 雙線邊框，古典榜單樣式 */
+    box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.1);
+    height: fit-content;
+}
+
+.right-panel h2 {
+    text-align: center;
+    color: #5d4a3d;
+    border-bottom: 2px solid #b3a49e;
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+/* --- 3. 泡泡 (Bubble) 樣式 --- */
+.bubble {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(186, 203, 178, 0.8), rgba(156, 188, 166, 0.9));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.5s ease, opacity 0.5s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2), inset 0 2px 5px rgba(255, 255, 255, 0.3);
+    /* 啟動浮動動畫 */
+    animation: float 4s ease-in-out infinite;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+.bubble:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3), inset 0 2px 5px rgba(255, 255, 255, 0.4);
+}
+
+/* 確保每個泡泡動畫的起始點不同 */
+.bubble:nth-child(odd) { animation-duration: 5s; animation-delay: -1s; }
+.bubble:nth-child(even) { animation-duration: 4.5s; animation-delay: -0.5s; }
+.bubble:nth-child(3n) { animation-duration: 4.2s; animation-delay: -2s; }
+
+/* 泡泡內容 */
+.bubble span {
+    font-weight: bold;
+    color: #000; /* 名字加粗加黑 */
+    font-size: 0.9em;
+    user-select: none; /* 防止選中文字 */
+    z-index: 10;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8); /* 白色陰影讓文字更清晰 */
+    text-align: center;
+    line-height: 1.2;
+}
+
+/* 點擊後消失的樣式 */
+.bubble.disappear {
+    transform: scale(0);
+    opacity: 0;
+}
+
+/* --- 4. 榜單 (Clue List) 樣式 --- */
+.clue-list {
+    list-style: none; /* 移除默認標記 */
+    padding: 0;
+    counter-reset: clue-counter; /* 設置計數器 */
+}
+
+.clue-list li {
+    counter-increment: clue-counter;
+    padding: 8px 0;
+    margin-bottom: 5px;
+    border-bottom: 1px dashed #c4b6ae;
+    position: relative;
+    font-size: 1.1em;
+    color: #5d4a3d;
+}
+
+/* 數字樣式 (中國風點綴) */
+.clue-list li::before {
+    content: counter(clue-counter) ".";
+    font-weight: bold;
+    color: #a37f74; /* 略帶紅色的古樸顏色 */
+    margin-right: 10px;
+    font-family: "STSong", serif;
+}
+
+.clue-list .placeholder {
+    font-style: italic;
+    color: #999;
+    border: none;
+    text-align: center;
+}
+.clue-list .placeholder::before {
+    content: "📜";
+    color: #999;
+}
+
+
+/* --- 5. 動畫與提示框 --- */
+
+/* 上下浮動動畫 */
+@keyframes float {
+    0% { transform: translateY(0) }
+    50% { transform: translateY(-10px) }
+    100% { transform: translateY(0) }
+}
+
+/* 提示框 */
+.message-box {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(255, 255, 255, 0.95);
+    border: 5px solid #a37f74; /* 古樸邊框 */
+    padding: 20px 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none; /* 讓點擊穿透到下面的元素 */
+    transition: opacity 0.3s, transform 0.3s;
+    font-size: 1.3em;
+    font-family: "LiSu", serif;
+    color: #5d4a3d;
+    text-align: center;
+}
+
+.message-box.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.1); /* 稍微放大，增加出現的動態感 */
+}
